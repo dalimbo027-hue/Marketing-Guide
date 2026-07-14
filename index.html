@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero Budget App Marketing: The Founder's Playbook v1.2</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #0A0F1E; --navy-mid: #131929; --navy-light: #1C2540;
+  --off-white: #F0EDE6; --muted: #8B92A5;
+  --blue: #2D7DD2; --green: #3DAA6E; --amber: #F5A623; --red: #E05A4E; --purple: #8B5CF6;
+  --border: rgba(255,255,255,0.07);
+  --sidebar-w: 240px;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--navy); color: var(--off-white); font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
+h1,h2,h3,h4 { font-family: 'Space Grotesk', sans-serif; }
+
+/* TOP NAV */
+.topnav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(10,15,30,0.96); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  height: 54px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 1.5rem;
+}
+.nav-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--off-white); display: flex; align-items: center; gap: 0.5rem; }
+.nav-logo .accent { color: var(--green); }
+.version-tag { background: rgba(139,92,246,0.15); border: 1px solid rgba(139,92,246,0.25); border-radius: 5px; padding: 0.15rem 0.5rem; font-size: 0.68rem; font-weight: 700; color: var(--purple); font-family: 'Space Grotesk', sans-serif; margin-left: 0.5rem; }
+.topnav-right { display: flex; align-items: center; gap: 1rem; }
+.progress-pill { background: var(--navy-light); border: 1px solid var(--border); border-radius: 20px; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--green); }
+.tab-switcher { display: flex; background: var(--navy-light); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.tab-btn { padding: 0.3rem 0.9rem; font-size: 0.75rem; font-weight: 600; font-family: 'Space Grotesk', sans-serif; cursor: pointer; border: none; background: transparent; color: var(--muted); transition: all 0.2s; white-space: nowrap; }
+.tab-btn.active { background: var(--navy-mid); color: var(--off-white); }
+.tab-btn:hover:not(.active) { color: var(--off-white); }
+.hamburger { display: none; background: none; border: none; color: var(--off-white); font-size: 1.3rem; cursor: pointer; }
+
+/* LAYOUT */
+.layout { display: flex; padding-top: 54px; min-height: 100vh; }
+
+/* SIDEBAR */
+.sidebar {
+  width: var(--sidebar-w); flex-shrink: 0;
+  position: fixed; top: 54px; left: 0; bottom: 0;
+  overflow-y: auto; border-right: 1px solid var(--border);
+  background: var(--navy-mid);
+  padding: 1.5rem 0;
+  transition: transform 0.3s;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.sidebar-section { margin-bottom: 1.5rem; }
+.sidebar-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 0 1.2rem; margin-bottom: 0.4rem; font-family: 'Space Grotesk', sans-serif; }
+.sidebar-link { display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 1.2rem; font-size: 0.82rem; color: var(--muted); text-decoration: none; transition: all 0.15s; border-left: 2px solid transparent; }
+.sidebar-link:hover { color: var(--off-white); background: rgba(255,255,255,0.03); }
+.sidebar-link.active { color: var(--off-white); border-left-color: var(--green); background: rgba(61,170,110,0.06); }
+.sidebar-link.student-link.active { border-left-color: var(--purple); background: rgba(139,92,246,0.06); }
+.sidebar-link .icon { font-size: 0.9rem; width: 18px; text-align: center; flex-shrink: 0; }
+.sidebar-divider { height: 1px; background: var(--border); margin: 0.8rem 1.2rem; }
+/* Student sidebar — hidden by default */
+.sidebar-student { display: none; }
+
+/* MAIN CONTENT */
+.main { margin-left: var(--sidebar-w); flex: 1; min-width: 0; }
+
+/* PAGE (tab content) */
+.page { display: none; }
+.page.active { display: block; }
+
+/* HERO */
+.hero { padding: 4rem 3rem 3.5rem; border-bottom: 1px solid var(--border); }
+.hero-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(61,170,110,0.12); border: 1px solid rgba(61,170,110,0.3); border-radius: 20px; padding: 0.3rem 0.85rem; font-size: 0.72rem; font-weight: 600; color: var(--green); margin-bottom: 1.5rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; margin-bottom: 1rem; letter-spacing: -0.02em; max-width: 680px; }
+.hero h1 em { font-style: normal; color: var(--green); }
+.hero p { font-size: 1rem; color: var(--muted); max-width: 540px; margin-bottom: 2rem; line-height: 1.7; }
+.hero-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; padding-top: 1.8rem; border-top: 1px solid var(--border); }
+.stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.7rem; font-weight: 700; }
+.stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 0.1rem; }
+
+/* STUDENT HERO */
+.student-hero { padding: 4rem 3rem 3.5rem; border-bottom: 1px solid var(--border); background: linear-gradient(135deg, rgba(139,92,246,0.05), rgba(45,125,210,0.05)); }
+.student-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.3); border-radius: 20px; padding: 0.3rem 0.85rem; font-size: 0.72rem; font-weight: 600; color: var(--purple); margin-bottom: 1.5rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.student-hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; margin-bottom: 1rem; letter-spacing: -0.02em; max-width: 680px; }
+.student-hero h1 em { font-style: normal; color: var(--purple); }
+.student-hero p { font-size: 1rem; color: var(--muted); max-width: 560px; line-height: 1.7; }
+
+/* SECTIONS */
+.content-section { padding: 3.5rem 3rem; border-bottom: 1px solid var(--border); }
+.section-eyebrow { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.7rem; font-family: 'Space Grotesk', sans-serif; }
+.section-eyebrow.green { color: var(--green); }
+.section-eyebrow.amber { color: var(--amber); }
+.section-eyebrow.purple { color: var(--purple); }
+.section-title { font-size: clamp(1.3rem, 2.5vw, 1.8rem); font-weight: 700; line-height: 1.2; margin-bottom: 0.6rem; }
+.section-desc { color: var(--muted); max-width: 580px; margin-bottom: 2rem; line-height: 1.7; font-size: 0.92rem; }
+
+/* PHASE BANNER */
+.phase-banner { background: linear-gradient(135deg, rgba(45,125,210,0.1), rgba(61,170,110,0.06)); border: 1px solid rgba(45,125,210,0.2); border-radius: 10px; padding: 1rem 1.3rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; }
+.phase-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex-shrink: 0; box-shadow: 0 0 8px var(--amber); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.phase-text { font-size: 0.84rem; color: var(--muted); }
+.phase-text strong { color: var(--off-white); font-family: 'Space Grotesk', sans-serif; }
+
+/* STEPS */
+.steps { display: flex; flex-direction: column; gap: 0.8rem; }
+.step { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.4rem; display: flex; gap: 1rem; align-items: flex-start; cursor: pointer; transition: border-color 0.2s, background 0.2s; position: relative; }
+.step:hover { border-color: rgba(45,125,210,0.4); background: var(--navy-light); }
+.step.done { border-color: rgba(61,170,110,0.35); }
+.step.done .step-num { background: var(--green); color: white; border-color: var(--green); }
+.step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--navy-light); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; transition: all 0.2s; color: var(--muted); }
+.step-content { flex: 1; padding-right: 4rem; }
+.step-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem; }
+.step-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+.step-tag { font-size: 0.67rem; font-weight: 600; padding: 0.18rem 0.55rem; border-radius: 4px; position: absolute; top: 1.1rem; right: 1.1rem; font-family: 'Space Grotesk', sans-serif; }
+.tag-now { background: rgba(245,166,35,0.15); color: var(--amber); }
+.tag-week { background: rgba(45,125,210,0.15); color: var(--blue); }
+.tag-ongoing { background: rgba(61,170,110,0.15); color: var(--green); }
+
+/* CARDS GRID */
+.cards-grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.9rem; }
+.cards-grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.9rem; }
+.card { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; }
+.card-link { text-decoration: none; color: var(--off-white); display: flex; flex-direction: column; gap: 0.45rem; transition: border-color 0.2s, transform 0.2s; }
+.card-link:hover { border-color: rgba(45,125,210,0.5); transform: translateY(-2px); }
+.card-top { display: flex; align-items: center; justify-content: space-between; }
+.card-name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.9rem; }
+.card-arrow { color: var(--muted); }
+.card-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+.card-icon { font-size: 1.4rem; margin-bottom: 0.6rem; }
+.card-tag { font-size: 0.67rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 4px; align-self: flex-start; font-family: 'Space Grotesk', sans-serif; margin-top: 0.2rem; }
+.tag-free { background: rgba(61,170,110,0.15); color: var(--green); }
+.tag-freemium { background: rgba(245,166,35,0.15); color: var(--amber); }
+
+/* RETENTION */
+.retention-card { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; }
+.retention-day { font-family: 'Space Grotesk', sans-serif; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--purple); margin-bottom: 0.4rem; }
+.retention-benchmark { display: inline-block; margin-top: 0.6rem; font-size: 0.68rem; font-weight: 600; padding: 0.18rem 0.55rem; border-radius: 4px; background: rgba(139,92,246,0.15); color: var(--purple); font-family: 'Space Grotesk', sans-serif; }
+
+/* PERSONA */
+.persona-card { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; }
+.persona-avatar { font-size: 1.8rem; margin-bottom: 0.5rem; }
+.persona-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.15rem; }
+.persona-role { font-size: 0.72rem; color: var(--amber); font-weight: 600; margin-bottom: 0.6rem; font-family: 'Space Grotesk', sans-serif; }
+.persona-detail { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+.persona-need { margin-top: 0.7rem; font-size: 0.78rem; padding: 0.45rem 0.65rem; background: var(--navy-light); border-radius: 7px; border-left: 2px solid var(--amber); color: var(--off-white); line-height: 1.5; }
+
+/* AUDIENCE */
+.audience-card { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; }
+.audience-channel { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); margin-bottom: 0.4rem; font-family: 'Space Grotesk', sans-serif; }
+.effort-tag { display: inline-block; margin-top: 0.6rem; font-size: 0.67rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 4px; font-family: 'Space Grotesk', sans-serif; }
+.effort-low { background: rgba(61,170,110,0.15); color: var(--green); }
+.effort-med { background: rgba(245,166,35,0.15); color: var(--amber); }
+.effort-high { background: rgba(224,90,78,0.15); color: var(--red); }
+
+/* BRIEF */
+.brief-box { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 14px; padding: 1.8rem; }
+.brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1.2rem; }
+.brief-field { background: var(--navy-light); border: 1px solid var(--border); border-radius: 9px; padding: 0.9rem 1.1rem; }
+.brief-label { font-size: 0.67rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green); margin-bottom: 0.35rem; font-family: 'Space Grotesk', sans-serif; }
+.brief-value { font-size: 0.84rem; line-height: 1.6; }
+.brief-value.placeholder { color: var(--muted); font-style: italic; }
+.brief-full { grid-column: 1 / -1; }
+.copy-btn { margin-top: 1.2rem; background: rgba(61,170,110,0.12); border: 1px solid rgba(61,170,110,0.3); color: var(--green); font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 600; padding: 0.55rem 1.1rem; border-radius: 7px; cursor: pointer; transition: all 0.2s; }
+.copy-btn:hover { background: rgba(61,170,110,0.22); }
+
+/* CONTENT IDEAS */
+.content-card { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; }
+.content-platform { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); margin-bottom: 0.5rem; font-family: 'Space Grotesk', sans-serif; }
+.content-idea { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem; }
+.content-tip { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+/* TRACKER */
+.tracker-box { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 14px; padding: 1.8rem; }
+.tracker-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+.tracker-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1rem; }
+.tracker-score { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--green); }
+.tracker-bar-wrap { background: var(--navy-light); border-radius: 5px; height: 7px; margin-bottom: 1.3rem; overflow: hidden; }
+.tracker-bar { height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--blue), var(--green)); transition: width 0.5s ease; width: 0%; }
+.checklist { display: flex; flex-direction: column; }
+.check-section-label { font-size: 0.67rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0.9rem 0 0.35rem; font-family: 'Space Grotesk', sans-serif; }
+.check-item { display: flex; align-items: center; gap: 0.7rem; cursor: pointer; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.check-item:last-child { border-bottom: none; }
+.check-box { width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid var(--muted); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; font-size: 0.65rem; }
+.check-item.checked .check-box { background: var(--green); border-color: var(--green); color: white; }
+.check-item.checked .check-text { color: var(--muted); text-decoration: line-through; }
+.check-text { font-size: 0.84rem; }
+
+/* ===== STUDENT SECTION STYLES ===== */
+.week-timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+.week-timeline::before { content: ''; position: absolute; left: 18px; top: 24px; bottom: 24px; width: 2px; background: var(--border); }
+.week-card { display: flex; gap: 1.2rem; padding: 1.2rem 0; position: relative; }
+.week-dot { width: 38px; height: 38px; border-radius: 50%; background: var(--navy-mid); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.75rem; color: var(--muted); z-index: 1; transition: all 0.2s; }
+.week-card.active-week .week-dot { border-color: var(--purple); color: var(--purple); background: rgba(139,92,246,0.1); }
+.week-body { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.3rem; flex: 1; }
+.week-card.active-week .week-body { border-color: rgba(139,92,246,0.25); }
+.week-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--purple); margin-bottom: 0.3rem; font-family: 'Space Grotesk', sans-serif; }
+.week-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.92rem; margin-bottom: 0.4rem; }
+.week-tasks { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
+.week-tasks li { font-size: 0.8rem; color: var(--muted); padding-left: 1rem; position: relative; line-height: 1.5; }
+.week-tasks li::before { content: '→'; position: absolute; left: 0; color: var(--purple); font-size: 0.75rem; }
+.week-deliverable { margin-top: 0.8rem; font-size: 0.75rem; padding: 0.4rem 0.7rem; background: rgba(139,92,246,0.08); border-radius: 6px; border-left: 2px solid var(--purple); color: var(--off-white); }
+.week-deliverable span { color: var(--purple); font-weight: 600; }
+
+.skill-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.9rem; }
+.skill-card { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; }
+.skill-subject { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--purple); margin-bottom: 0.4rem; font-family: 'Space Grotesk', sans-serif; }
+.skill-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; }
+.skill-apply { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+.skill-example { margin-top: 0.7rem; font-size: 0.76rem; padding: 0.4rem 0.65rem; background: rgba(45,125,210,0.08); border-radius: 6px; border-left: 2px solid var(--blue); color: var(--off-white); line-height: 1.5; }
+.skill-example span { color: var(--blue); font-weight: 600; }
+
+.mistake-list { display: flex; flex-direction: column; gap: 0.8rem; }
+.mistake-card { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.3rem; display: flex; gap: 1rem; align-items: flex-start; }
+.mistake-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+.mistake-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.25rem; color: var(--red); }
+.mistake-fix { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+.mistake-fix strong { color: var(--green); }
+
+.portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.9rem; }
+.portfolio-card { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; }
+.portfolio-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--purple); margin-bottom: 0.4rem; }
+.portfolio-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem; }
+.portfolio-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+.pitch-box { background: var(--navy-mid); border: 1px solid rgba(139,92,246,0.25); border-radius: 12px; padding: 1.6rem; }
+.pitch-template { background: var(--navy-light); border-radius: 8px; padding: 1.2rem; font-size: 0.84rem; line-height: 1.8; color: var(--off-white); white-space: pre-line; margin-top: 1rem; border-left: 3px solid var(--purple); }
+.pitch-template .fill { color: var(--amber); font-style: italic; }
+
+/* FOOTER */
+footer { margin-left: var(--sidebar-w); padding: 2rem 3rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+footer a { color: var(--blue); text-decoration: none; }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  :root { --sidebar-w: 0px; }
+  .sidebar { transform: translateX(-240px); width: 240px; }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  footer { margin-left: 0; }
+  .hamburger { display: block; }
+  .tab-switcher { display: none; }
+  .hero, .student-hero, .content-section { padding: 2.5rem 1.5rem; }
+  .brief-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="nav-logo">
+    ⚡ <span class="accent">Zero</span>Budget Marketing
+    <span class="version-tag">v1.2</span>
+  </div>
+  <div class="topnav-right">
+    <div class="tab-switcher">
+      <button class="tab-btn active" onclick="switchTab('founder', this)">🚀 Founder Playbook</button>
+      <button class="tab-btn" onclick="switchTab('student', this)">🎓 Student Guide</button>
+    </div>
+    <div class="progress-pill" id="nav-progress">0% done</div>
+    <button class="hamburger" onclick="toggleSidebar()">☰</button>
+  </div>
+</nav>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+  <!-- Founder sidebar links -->
+  <div class="sidebar-founder">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Overview</div>
+      <a href="#stage" class="sidebar-link active" data-page="founder" onclick="setActive(this)"><span class="icon">📍</span> Current Stage</a>
+      <a href="#steps" class="sidebar-link" data-page="founder" onclick="setActive(this)"><span class="icon">🗺️</span> 8-Step Playbook</a>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Validate</div>
+      <a href="#retention" class="sidebar-link" data-page="founder" onclick="setActive(this)"><span class="icon">📊</span> Retention</a>
+      <a href="#personas" class="sidebar-link" data-page="founder" onclick="setActive(this)"><span class="icon">🎯</span> Target Audience</a>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Grow</div>
+      <a href="#directories" class="sidebar-link" data-page="founder" onclick="setActive(this)"><span class="icon">📋</span> Directories</a>
+      <a href="#tools" class="sidebar-link" data-page="founder" onclick="setActive(this)"><span class="icon">🔧</span> Free Tools</a>
+      <a href="#content" class="sidebar-link" data-page="founder" onclick="setActive(this)"><span class="icon">✍️</span> Content Ideas</a>
+      <a href="#audience-building" class="sidebar-link" data-page="founder" onclick="setActive(this)"><span class="icon">📢</span> Build an Audience</a>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Manage</div>
+      <a href="#brief" class="sidebar-link" data-page="founder" onclick="setActive(this)"><span class="icon">📄</span> Marketer Brief</a>
+      <a href="#tracker" class="sidebar-link" data-page="founder" onclick="setActive(this)"><span class="icon">✅</span> Launch Checklist</a>
+    </div>
+  </div>
+
+  <!-- Student sidebar links -->
+  <div class="sidebar-student" id="sidebar-student">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Start Here</div>
+      <a href="#s-intro" class="sidebar-link student-link" data-page="student" onclick="setActive(this)"><span class="icon">👋</span> Introduction</a>
+      <a href="#s-skills" class="sidebar-link student-link" data-page="student" onclick="setActive(this)"><span class="icon">🧠</span> Apply Your Skills</a>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Campaign</div>
+      <a href="#s-plan" class="sidebar-link student-link" data-page="student" onclick="setActive(this)"><span class="icon">📅</span> 6-Week Plan</a>
+      <a href="#s-mistakes" class="sidebar-link student-link" data-page="student" onclick="setActive(this)"><span class="icon">⚠️</span> Common Mistakes</a>
+      <a href="#s-measure" class="sidebar-link student-link" data-page="student" onclick="setActive(this)"><span class="icon">📈</span> Measure Results</a>
+      <a href="#s-tools-student" class="sidebar-link student-link" data-page="student" onclick="setActive(this)"><span class="icon">🛠️</span> Tools & Platforms</a>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Portfolio</div>
+      <a href="#s-portfolio" class="sidebar-link student-link" data-page="student" onclick="setActive(this)"><span class="icon">💼</span> Build Your Case Study</a>
+      <a href="#s-pitch" class="sidebar-link student-link" data-page="student" onclick="setActive(this)"><span class="icon">🎤</span> Present Your Work</a>
+    </div>
+  </div>
+
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- ===== FOUNDER PAGE ===== -->
+  <div class="page active" id="page-founder">
+
+    <div class="hero">
+      <div class="hero-badge">✦ For founders everywhere</div>
+      <h1>Market your app with<br><em>zero dollars spent.</em></h1>
+      <p>A practical, no-fluff playbook for indie founders worldwide who want real traction without a marketing budget. Every tool here is free.</p>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">8</div><div class="stat-label">Actionable steps</div></div>
+        <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Free directories</div></div>
+        <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Free tools</div></div>
+        <div class="stat"><div class="stat-num">6</div><div class="stat-label">Growth frameworks</div></div>
+      </div>
+    </div>
+
+    <!-- STAGE -->
+    <div class="content-section" id="stage">
+      <div class="section-eyebrow amber">Where you are now</div>
+      <h2 class="section-title">Current Stage</h2>
+      <div class="phase-banner">
+        <div class="phase-dot"></div>
+        <div class="phase-text"><strong>Pre traction (Early Launch)</strong> App is live, listings exist, first marketers being onboarded. Focus: validate retention, define your user, and build organic reach before scaling.</div>
+      </div>
+    </div>
+
+    <!-- STEPS -->
+    <div class="content-section" id="steps">
+      <div class="section-eyebrow">The playbook</div>
+      <h2 class="section-title">8 steps to your first 1,000 users</h2>
+      <p class="section-desc">Follow these in order. Each builds on the last. Click to mark a step complete.</p>
+      <div class="steps">
+        <div class="step" data-step="1" onclick="toggleStep(this)"><div class="step-num">1</div><div class="step-content"><div class="step-title">Nail your one liner</div><div class="step-desc">Before anything else, write one sentence that explains what your app does and who it's for. This becomes your bio, your post caption, your pitch. Everything stems from this.</div></div><span class="step-tag tag-now">Do now</span></div>
+        <div class="step" data-step="2" onclick="toggleStep(this)"><div class="step-num">2</div><div class="step-content"><div class="step-title">Submit to app directories & launch platforms</div><div class="step-desc">List your app on Product Hunt, Indie Hackers, BetaList, and 15+ other directories. Each listing is a permanent backlink and a source of organic discovery. Takes 1–2 hours total.</div></div><span class="step-tag tag-now">Do now</span></div>
+        <div class="step" data-step="3" onclick="toggleStep(this)"><div class="step-num">3</div><div class="step-content"><div class="step-title">Check your Day 1 & Day 7 retention</div><div class="step-desc">Before pushing downloads at scale, confirm users are actually coming back. If Day 7 retention is below 15%, fix the product first. More downloads won't fix a leaky bucket.</div></div><span class="step-tag tag-now">Do now</span></div>
+        <div class="step" data-step="4" onclick="toggleStep(this)"><div class="step-num">4</div><div class="step-content"><div class="step-title">Post your story on Reddit & niche communities</div><div class="step-desc">Find 3-5 subreddits where your target users hang out. Share your story authentically — not a sales pitch. r/androidapps, r/productivity, and niche communities convert better than broad ones.</div></div><span class="step-tag tag-now">Do now</span></div>
+        <div class="step" data-step="5" onclick="toggleStep(this)"><div class="step-num">5</div><div class="step-content"><div class="step-title">Build in public on LinkedIn & Twitter/X</div><div class="step-desc">Share your building journey — challenges, wins, lessons. Founders who build in public get organic reach that ads can't buy. Post 3x per week minimum. Consistency beats virality.</div></div><span class="step-tag tag-week">This week</span></div>
+        <div class="step" data-step="6" onclick="toggleStep(this)"><div class="step-num">6</div><div class="step-content"><div class="step-title">Create short-form video content</div><div class="step-desc">One 30-60 second app demo on Instagram Reels, YouTube Shorts, or TikTok. Show the problem first, then the solution. No equipment needed — screen recording + voiceover works perfectly.</div></div><span class="step-tag tag-week">This week</span></div>
+        <div class="step" data-step="7" onclick="toggleStep(this)"><div class="step-num">7</div><div class="step-content"><div class="step-title">Ask for reviews & ratings on both stores</div><div class="step-desc">Ratings directly affect App Store and Play Store ranking algorithms globally. Personally message your first 20–30 users asking for an honest review. Ask right after a positive interaction.</div></div><span class="step-tag tag-ongoing">Ongoing</span></div>
+        <div class="step" data-step="8" onclick="toggleStep(this)"><div class="step-num">8</div><div class="step-content"><div class="step-title">Optimize your App Store listing (ASO)</div><div class="step-desc">Your app title, description, and screenshots are your biggest conversion levers. Research keywords your users actually search for. A good listing can double your organic install rate with zero spend.</div></div><span class="step-tag tag-ongoing">Ongoing</span></div>
+      </div>
+    </div>
+
+    <!-- RETENTION -->
+    <div class="content-section" id="retention">
+      <div class="section-eyebrow purple">Validate before you scale</div>
+      <h2 class="section-title">Retention fix the leaky bucket first</h2>
+      <p class="section-desc">Downloads are vanity. Retention is reality. Track these metrics in Firebase before spending a single hour on growth.</p>
+      <div class="cards-grid-3">
+        <div class="retention-card card"><div class="retention-day">Day 1</div><div class="card-name" style="margin-bottom:0.3rem">Did they come back?</div><div class="card-desc">Measures whether your onboarding and first use experience is strong enough to create a habit. Improve with better onboarding flows.</div><div class="retention-benchmark">Benchmark: 25–40%</div></div>
+        <div class="retention-card card"><div class="retention-day">Day 7</div><div class="card-name" style="margin-bottom:0.3rem">Still around after a week?</div><div class="card-desc">The most important early signal. If users don't return in 7 days, the core loop isn't compelling. Focus on push notifications and new value unlocks.</div><div class="retention-benchmark">Benchmark: 15–25%</div></div>
+        <div class="retention-card card"><div class="retention-day">Day 30</div><div class="card-name" style="margin-bottom:0.3rem">Have they made it a habit?</div><div class="card-desc">Long term retention defines product market fit. Users still here at Day 30 are your biggest advocates. Interview them to understand why they stayed.</div><div class="retention-benchmark">Benchmark: 8–15%</div></div>
+        <div class="retention-card card"><div class="retention-day">Fix it</div><div class="card-name" style="margin-bottom:0.3rem">When retention is low</div><div class="card-desc">Add a Day 2 push notification. Create a streak mechanic. Email churned users and ask why. Simplify onboarding to 3 steps max. Show value fast.</div><div class="retention-benchmark">Free tool: Firebase Analytics</div></div>
+      </div>
+    </div>
+
+    <!-- PERSONAS -->
+    <div class="content-section" id="personas">
+      <div class="section-eyebrow amber">Know your user</div>
+      <h2 class="section-title">Define your target audience sharply</h2>
+      <p class="section-desc">"Everyone who makes lists" is not an audience. Pick your primary persona and talk directly to them.</p>
+      <div class="cards-grid-3">
+        <div class="persona-card"><div class="persona-avatar">🎓</div><div class="persona-name">The Student Organiser</div><div class="persona-role">18–24 · Global · High phone usage</div><div class="persona-detail">Juggles assignments, deadlines, and social commitments. Loves apps that make their chaotic life feel organised. Shares tools with friends.</div><div class="persona-need">💡 Needs: Quick list creation, reminders, shareable lists</div></div>
+        <div class="persona-card"><div class="persona-avatar">💼</div><div class="persona-name">The Busy Professional</div><div class="persona-role">25–35 · Urban · Productivity-obsessed</div><div class="persona-detail">Manages multiple projects, meetings, and personal goals. Willing to pay for tools that save time. Discovers apps on LinkedIn and Product Hunt.</div><div class="persona-need">💡 Needs: Work + personal separation, priority sorting</div></div>
+        <div class="persona-card"><div class="persona-avatar">🎮</div><div class="persona-name">The Hobbyist Tracker</div><div class="persona-role">18–35 · Niche communities · Engaged</div><div class="persona-detail">Tracks games, books, movies, recipes. Highly engaged in niche communities. Loves sharing their lists publicly.</div><div class="persona-need">💡 Needs: Category templates, social sharing, discovery</div></div>
+        <div class="persona-card"><div class="persona-avatar">🏠</div><div class="persona-name">The Home Manager</div><div class="persona-role">28–45 · Family-focused · Practical</div><div class="persona-detail">Grocery lists, home tasks, family to-dos. Values simplicity over features. Discovers apps via word of mouth and YouTube reviews.</div><div class="persona-need">💡 Needs: Simple UI, shared lists, offline access</div></div>
+      </div>
+    </div>
+
+    <!-- DIRECTORIES -->
+    <div class="content-section" id="directories">
+      <div class="section-eyebrow">Submit your app</div>
+      <h2 class="section-title">Free directories & launch platforms</h2>
+      <p class="section-desc">Each listing drives backlinks and organic discovery. Aim to be listed on all of them within your first week.</p>
+      <div class="cards-grid-3">
+        <a href="https://www.producthunt.com" target="_blank" class="card card-link"><div class="card-top"><span class="card-name">Product Hunt</span><span class="card-arrow">↗</span></div><div class="card-desc">The biggest launch platform for apps. A strong launch day drives hundreds of downloads.</div><span class="card-tag tag-free">Free</span></a>
+        <a href="https://www.indiehackers.com" target="_blank" class="card card-link"><div class="card-top"><span class="card-name">Indie Hackers</span><span class="card-arrow">↗</span></div><div class="card-desc">Community of indie founders. Post your product and story to get early fans.</div><span class="card-tag tag-free">Free</span></a>
+        <a href="https://betalist.com" target="_blank" class="card card-link"><div class="card-top"><span class="card-name">BetaList</span><span class="card-arrow">↗</span></div><div class="card-desc">Early adopters actively looking for new apps to try. Great for beta signups.</div><span class="card-tag tag-free">Free</span></a>
+        <a href="https://alternativeto.net" target="_blank" class="card card-link"><div class="card-top"><span class="card-name">AlternativeTo</span><span class="card-arrow">↗</span></div><div class="card-desc">People search here for alternatives to popular apps. List yours against competitors.</div><span class="card-tag tag-free">Free</span></a>
+        <a href="https://www.appadvice.com" target="_blank" class="card card-link"><div class="card-top"><span class="card-name">AppAdvice</span><span class="card-arrow">↗</span></div><div class="card-desc">App review site that features new apps. Submit yours for an editorial review.</div><span class="card-tag tag-free">Free</span></a>
+        <a href="https://stackshare.io" target="_blank" class="card card-link"><div class="card-top"><span class="card-name">StackShare</span><span class="card-arrow">↗</span></div><div class="card-desc">Tech community that loves discovering new tools. Good for developer-facing apps.</div><span class="card-tag tag-free">Free</span></a>
+        <a href="https://www.getapp.com" target="_blank" class="card card-link"><div class="card-top"><span class="card-name">GetApp</span><span class="card-arrow">↗</span></div><div class="card-desc">Software discovery platform with strong organic search traffic.</div><span class="card-tag tag-free">Free</span></a>
+        <a href="https://slant.co" target="_blank" class="card card-link"><div class="card-top"><span class="card-name">Slant</span><span class="card-arrow">↗</span></div><div class="card-desc">Add your app to relevant "best apps for X" lists. Great for passive discovery.</div><span class="card-tag tag-free">Free</span></a>
+        <a href="https://devhunt.org" target="_blank" class="card card-link"><div class="card-top"><span class="card-name">DevHunt</span><span class="card-arrow">↗</span></div><div class="card-desc">Developer-focused Product Hunt alternative. Great for tech products.</div><span class="card-tag tag-free">Free</span></a>
+        <a href="https://www.softpedia.com" target="_blank" class="card card-link"><div class="card-top"><span class="card-name">Softpedia</span><span class="card-arrow">↗</span></div><div class="card-desc">Long-established software directory with strong SEO. Permanent backlink value.</div><span class="card-tag tag-free">Free</span></a>
+        <a href="https://www.capterra.com" target="_blank" class="card card-link"><div class="card-top"><span class="card-name">Capterra</span><span class="card-arrow">↗</span></div><div class="card-desc">Huge software review site. Free basic listing drives long-term discovery.</div><span class="card-tag tag-freemium">Freemium</span></a>
+        <a href="https://www.reddit.com/r/androidapps" target="_blank" class="card card-link"><div class="card-top"><span class="card-name">r/androidapps</span><span class="card-arrow">↗</span></div><div class="card-desc">1M+ members actively discussing Android apps. Post your launch story.</div><span class="card-tag tag-free">Free</span></a>
+      </div>
+    </div>
+
+    <!-- TOOLS -->
+    <div class="content-section" id="tools">
+      <div class="section-eyebrow">Free toolkit</div>
+      <h2 class="section-title">Tools that cost nothing</h2>
+      <p class="section-desc">Every tool below has a meaningful free tier. No credit card required.</p>
+      <div class="cards-grid-4">
+        <a href="https://canva.com" target="_blank" class="card card-link"><div class="card-icon">🎨</div><div class="card-name">Canva</div><div class="card-desc">Design social posts, screenshots, and banners without a designer.</div></a>
+        <a href="https://www.capcut.com" target="_blank" class="card card-link"><div class="card-icon">🎬</div><div class="card-name">CapCut</div><div class="card-desc">Edit short-form videos for Reels and Shorts. Auto-captions, free.</div></a>
+        <a href="https://buffer.com" target="_blank" class="card card-link"><div class="card-icon">📅</div><div class="card-name">Buffer</div><div class="card-desc">Schedule posts across platforms. Free plan covers 3 channels.</div></a>
+        <a href="https://mailchimp.com" target="_blank" class="card card-link"><div class="card-icon">📧</div><div class="card-name">Mailchimp</div><div class="card-desc">Build an email list and send campaigns globally. Free up to 500 contacts.</div></a>
+        <a href="https://firebase.google.com" target="_blank" class="card card-link"><div class="card-icon">🔥</div><div class="card-name">Firebase</div><div class="card-desc">Track in-app events, retention, and crashes. Free, built for mobile.</div></a>
+        <a href="https://analytics.google.com" target="_blank" class="card card-link"><div class="card-icon">📊</div><div class="card-name">Google Analytics</div><div class="card-desc">Track website traffic and conversion sources. Completely free.</div></a>
+        <a href="https://answerthepublic.com" target="_blank" class="card card-link"><div class="card-icon">🔍</div><div class="card-name">AnswerThePublic</div><div class="card-desc">Find what questions users are Googling. Gold for content and ASO.</div></a>
+        <a href="https://www.notion.so" target="_blank" class="card card-link"><div class="card-icon">📝</div><div class="card-name">Notion</div><div class="card-desc">Plan your content calendar and organise your marketing strategy.</div></a>
+        <a href="https://www.loom.com" target="_blank" class="card card-link"><div class="card-icon">📹</div><div class="card-name">Loom</div><div class="card-desc">Record quick product demos and walkthroughs. Free tier is plenty.</div></a>
+        <a href="https://trends.google.com" target="_blank" class="card card-link"><div class="card-icon">📈</div><div class="card-name">Google Trends</div><div class="card-desc">Spot rising search interest. Time your content around trending topics.</div></a>
+        <a href="https://www.figma.com" target="_blank" class="card card-link"><div class="card-icon">🖼️</div><div class="card-name">Figma</div><div class="card-desc">Design App Store & Play Store screenshots that actually convert.</div></a>
+        <a href="https://utm.io" target="_blank" class="card card-link"><div class="card-icon">🔗</div><div class="card-name">UTM.io</div><div class="card-desc">Create UTM links to track which marketer or channel drove each download.</div></a>
+        <a href="https://app.hunter.io" target="_blank" class="card card-link"><div class="card-icon">🎯</div><div class="card-name">Hunter.io</div><div class="card-desc">Find emails for blogger and journalist outreach. 25 free searches/month.</div></a>
+        <a href="https://www.typeform.com" target="_blank" class="card card-link"><div class="card-icon">📋</div><div class="card-name">Typeform</div><div class="card-desc">Create user surveys and feedback forms. Free plan, up to 10 questions.</div></a>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content-section" id="content">
+      <div class="section-eyebrow">Content strategy</div>
+      <h2 class="section-title">What to post and where</h2>
+      <p class="section-desc">Platform-specific ideas that drive downloads without spending a single dollar.</p>
+      <div class="cards-grid-3">
+        <div class="content-card"><div class="content-platform">Instagram / Reels</div><div class="content-idea">Problem → Solution demo</div><div class="content-tip">Show the painful problem in the first 3 seconds, then reveal how your app solves it. Hook drives watch time.</div></div>
+        <div class="content-card"><div class="content-platform">LinkedIn</div><div class="content-idea">Behind-the-build story</div><div class="content-tip">"I built this app because I couldn't find one that did X." Personal stories get 3x more reach than product posts.</div></div>
+        <div class="content-card"><div class="content-platform">Reddit</div><div class="content-idea">Ask for brutal feedback</div><div class="content-tip">Post in r/roastmystartup or relevant niche subs. Feedback posts get upvoted and drive curious installs.</div></div>
+        <div class="content-card"><div class="content-platform">Twitter / X</div><div class="content-idea">Build in public thread</div><div class="content-tip">Share weekly numbers — downloads, DAUs, what broke, what worked. Transparency builds a loyal audience.</div></div>
+        <div class="content-card"><div class="content-platform">YouTube Shorts</div><div class="content-idea">60-second app walkthrough</div><div class="content-tip">Screen record + voiceover. Title it "How to [do thing] for free" for search traffic.</div></div>
+        <div class="content-card"><div class="content-platform">Quora</div><div class="content-idea">Answer questions in your niche</div><div class="content-tip">Find questions related to the problem your app solves. Give a genuine answer and mention your app at the end.</div></div>
+        <div class="content-card"><div class="content-platform">WhatsApp / Telegram</div><div class="content-idea">Share in relevant groups</div><div class="content-tip">Find niche groups in your category. Join the conversation first, then share your app naturally.</div></div>
+        <div class="content-card"><div class="content-platform">Newsletters</div><div class="content-idea">Pitch to indie newsletters</div><div class="content-tip">Many small newsletters feature new apps for free. Send a short, personal pitch to ones in your niche.</div></div>
+      </div>
+    </div>
+
+    <!-- AUDIENCE BUILDING -->
+    <div class="content-section" id="audience-building">
+      <div class="section-eyebrow">Long-term growth</div>
+      <h2 class="section-title">Build an audience, not just downloads</h2>
+      <p class="section-desc">Downloads spike and fade. An audience compounds. These channels build lasting reach that works for every future update you ship.</p>
+      <div class="cards-grid-3">
+        <div class="audience-card card"><div class="audience-channel">Newsletter</div><div class="card-name" style="margin-bottom:0.3rem">Start a weekly founder email</div><div class="card-desc">500 engaged email subscribers is worth more than 10,000 passive social followers. Share your journey weekly using Mailchimp or Substack.</div><span class="effort-tag effort-low">Low effort</span></div>
+        <div class="audience-card card"><div class="audience-channel">LinkedIn</div><div class="card-name" style="margin-bottom:0.3rem">Build in public as a founder</div><div class="card-desc">Post 3x/week about building your app. Growth numbers, product decisions, lessons. LinkedIn's algorithm heavily favours founder stories.</div><span class="effort-tag effort-med">Medium effort</span></div>
+        <div class="audience-card card"><div class="audience-channel">Community</div><div class="card-name" style="margin-bottom:0.3rem">Create a Telegram or Discord</div><div class="card-desc">A dedicated community for power users builds loyalty and generates UGC. Even 50 active members will evangelize for you.</div><span class="effort-tag effort-low">Low effort</span></div>
+        <div class="audience-card card"><div class="audience-channel">SEO</div><div class="card-name" style="margin-bottom:0.3rem">Write one blog post per week</div><div class="card-desc">Target keywords like "best list apps" or "how to organise tasks free". Blog posts compound over months and drive free organic traffic.</div><span class="effort-tag effort-med">Medium effort</span></div>
+        <div class="audience-card card"><div class="audience-channel">YouTube</div><div class="card-name" style="margin-bottom:0.3rem">Start a building series</div><div class="card-desc">Document your founder journey on YouTube. Low production quality is fine — authenticity matters more than polish at this stage.</div><span class="effort-tag effort-high">High effort</span></div>
+        <div class="audience-card card"><div class="audience-channel">iOS App Store</div><div class="card-name" style="margin-bottom:0.3rem">Launch on iOS</div><div class="card-desc">An App Store presence significantly expands your global market. iOS users in the US, UK and EU have higher ad revenue potential.</div><span class="effort-tag effort-high">High effort</span></div>
+      </div>
+    </div>
+
+    <!-- MARKETER BRIEF -->
+    <div class="content-section" id="brief">
+      <div class="section-eyebrow green">Marketer onboarding</div>
+      <h2 class="section-title">The one-page marketer brief</h2>
+      <p class="section-desc">Hand this to every marketer you onboard so expectations, goals, and tracking are clear from day one.</p>
+      <div class="brief-box">
+        <div style="font-size:0.84rem; color: var(--muted);">Share this with your marketer before they start. It sets goals, tracking, and timeline clearly.</div>
+        <div class="brief-grid">
+          <div class="brief-field"><div class="brief-label">App Name</div><div class="brief-value">Listroh</div></div>
+          <div class="brief-field"><div class="brief-label">One-Liner</div><div class="brief-value placeholder">The simplest way to create, manage and share lists.</div></div>
+          <div class="brief-field"><div class="brief-label">Target Audience</div><div class="brief-value placeholder">Students, professionals and hobbyists aged 18–35 who organise their lives through lists.</div></div>
+          <div class="brief-field"><div class="brief-label">Primary Goal</div><div class="brief-value">Drive app downloads via tracked UTM link</div></div>
+          <div class="brief-field"><div class="brief-label">Download Target</div><div class="brief-value placeholder">200+ downloads in 6 weeks</div></div>
+          <div class="brief-field"><div class="brief-label">Timeline</div><div class="brief-value">6 weeks from start date</div></div>
+          <div class="brief-field"><div class="brief-label">Tracking Method</div><div class="brief-value">Unique UTM link per marketer — all downloads tracked to their campaign</div></div>
+          <div class="brief-field"><div class="brief-label">Compensation</div><div class="brief-value">Performance-based revenue share tied to downloads driven. Paid monthly.</div></div>
+          <div class="brief-field brief-full"><div class="brief-label">Creative Freedom</div><div class="brief-value">Full. You choose the channels, format, and strategy. We provide: app assets on LinkedIn & Product Hunt, product access, and feedback on request.</div></div>
+          <div class="brief-field brief-full"><div class="brief-label">Success Metrics</div><div class="brief-value">Tracked downloads via UTM · Engagement rate on posts · Reach achieved · Strategy documented as case study</div></div>
+        </div>
+        <button class="copy-btn" onclick="copyBrief()">📋 Copy brief to clipboard</button>
+      </div>
+    </div>
+
+    <!-- TRACKER -->
+    <div class="content-section" id="tracker">
+      <div class="section-eyebrow">Your progress</div>
+      <h2 class="section-title">Launch checklist</h2>
+      <p class="section-desc">Check off tasks as you complete them. Progress is saved automatically.</p>
+      <div class="tracker-box">
+        <div class="tracker-header">
+          <div class="tracker-title">🚀 Launch readiness</div>
+          <div class="tracker-score" id="tracker-score">0%</div>
+        </div>
+        <div class="tracker-bar-wrap"><div class="tracker-bar" id="tracker-bar"></div></div>
+        <div class="checklist">
+          <div class="check-section-label">Foundation</div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c1"><div class="check-box">✓</div><span class="check-text">Written a clear one-liner for the app</span></div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c2"><div class="check-box">✓</div><span class="check-text">Identified your primary target persona</span></div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c3"><div class="check-box">✓</div><span class="check-text">Set up Firebase or Google Analytics for retention tracking</span></div>
+          <div class="check-section-label">Listings & Directories</div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c4"><div class="check-box">✓</div><span class="check-text">Submitted to Product Hunt</span></div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c5"><div class="check-box">✓</div><span class="check-text">Listed on Indie Hackers</span></div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c6"><div class="check-box">✓</div><span class="check-text">Listed on BetaList</span></div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c7"><div class="check-box">✓</div><span class="check-text">Listed on 5+ additional directories</span></div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c8"><div class="check-box">✓</div><span class="check-text">Optimised App Store / Play Store title and description</span></div>
+          <div class="check-section-label">Content & Social</div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c9"><div class="check-box">✓</div><span class="check-text">Posted in 3+ relevant Reddit communities</span></div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c10"><div class="check-box">✓</div><span class="check-text">Published first LinkedIn build-in-public post</span></div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c11"><div class="check-box">✓</div><span class="check-text">Created first short-form video demo</span></div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c12"><div class="check-box">✓</div><span class="check-text">Reached out to 5 micro-influencers</span></div>
+          <div class="check-section-label">Retention & Reviews</div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c13"><div class="check-box">✓</div><span class="check-text">Checked Day 1 and Day 7 retention numbers</span></div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c14"><div class="check-box">✓</div><span class="check-text">Asked first 20 users for an App Store / Play Store review</span></div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c15"><div class="check-box">✓</div><span class="check-text">Reached 10 reviews on Play Store</span></div>
+          <div class="check-section-label">Marketer Onboarding</div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c16"><div class="check-box">✓</div><span class="check-text">Onboarded first marketer with a clear brief</span></div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c17"><div class="check-box">✓</div><span class="check-text">Set up unique UTM tracking link for marketer campaign</span></div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c18"><div class="check-box">✓</div><span class="check-text">Defined success metrics and review date</span></div>
+          <div class="check-section-label">Audience Building</div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c19"><div class="check-box">✓</div><span class="check-text">Started a newsletter or email list</span></div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c20"><div class="check-box">✓</div><span class="check-text">Created a community (Telegram, Discord or WhatsApp group)</span></div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c21"><div class="check-box">✓</div><span class="check-text">Published first blog post targeting a keyword</span></div>
+          <div class="check-item" onclick="toggleCheck(this)" data-id="c22"><div class="check-box">✓</div><span class="check-text">Begun iOS app development or research</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end page-founder -->
+
+  <!-- ===== STUDENT PAGE ===== -->
+  <div class="page" id="page-student">
+
+    <div class="student-hero" id="s-intro">
+      <div class="student-badge">🎓 For marketing students</div>
+      <h1>Turn what you've learned<br><em>into real results.</em></h1>
+      <p>You've studied the theory. Now here's how to apply it to a live app — build a campaign from scratch, measure real results, and walk away with a portfolio piece that sets you apart.</p>
+    </div>
+
+    <!-- APPLY YOUR SKILLS -->
+    <div class="content-section" id="s-skills">
+      <div class="section-eyebrow purple">Theory meets practice</div>
+      <h2 class="section-title">Apply what you've studied to a real product</h2>
+      <p class="section-desc">Every marketing subject you've studied maps directly to something you can do for a real app. Here's how.</p>
+      <div class="skill-map">
+        <div class="skill-card">
+          <div class="skill-subject">Consumer Behaviour</div>
+          <div class="skill-title">Identify who actually uses the app</div>
+          <div class="skill-apply">Your consumer behaviour knowledge helps you spot which users are high-intent and which platforms they actually hang out on. Use this to pick your target audience before you post anything.</div>
+          <div class="skill-example"><span>Apply it:</span> Build a 1-page persona using demographics, motivations, and pain points — then target only that person for the first 2 weeks.</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-subject">Marketing Communications</div>
+          <div class="skill-title">Write copy that converts</div>
+          <div class="skill-apply">The AIDA model (Attention, Interest, Desire, Action) applies perfectly to app marketing copy. Every caption, post, and DM should move someone through this funnel.</div>
+          <div class="skill-example"><span>Apply it:</span> Write 3 versions of an Instagram caption using AIDA. Test which one drives more profile clicks.</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-subject">Digital Marketing</div>
+          <div class="skill-title">Run organic campaigns across platforms</div>
+          <div class="skill-apply">SEO, social media strategy, and content marketing aren't just exam topics — they're exactly what you need here. Pick 2 platforms, post consistently, and track what works.</div>
+          <div class="skill-example"><span>Apply it:</span> Post 3x/week on Instagram and LinkedIn for 4 weeks. Track follower growth and link clicks each week.</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-subject">Market Research</div>
+          <div class="skill-title">Find where your audience already is</div>
+          <div class="skill-apply">Use your research skills to find subreddits, Facebook groups, Discord servers, and forums where your target users already gather. These are free, high-intent audiences waiting to hear about the app.</div>
+          <div class="skill-example"><span>Apply it:</span> Identify 5 online communities where your target persona is active. Engage for 1 week before mentioning the app.</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-subject">Brand Management</div>
+          <div class="skill-title">Create a consistent voice for the app</div>
+          <div class="skill-apply">Brand consistency across platforms builds trust. Define a tone of voice, colour palette for your posts, and a consistent visual style — even for a small student campaign this matters.</div>
+          <div class="skill-example"><span>Apply it:</span> Create a simple 1-page brand guide for your campaign: tone, 2–3 colours, and a posting template.</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-subject">Analytics & Data</div>
+          <div class="skill-title">Measure what actually matters</div>
+          <div class="skill-apply">Vanity metrics (likes, views) look good but don't tell the real story. What matters is clicks to the Play Store and actual downloads. Use your UTM link to track every channel separately.</div>
+          <div class="skill-example"><span>Apply it:</span> Set up a weekly tracking spreadsheet — reach, link clicks, downloads per channel. Review every Friday.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6-WEEK PLAN -->
+    <div class="content-section" id="s-plan">
+      <div class="section-eyebrow purple">Your campaign blueprint</div>
+      <h2 class="section-title">The 6-week student campaign plan</h2>
+      <p class="section-desc">A structured week-by-week framework that takes you from zero to a completed campaign with real numbers to show for it.</p>
+      <div class="week-timeline">
+        <div class="week-card">
+          <div class="week-dot">W1</div>
+          <div class="week-body">
+            <div class="week-label">Week 1 — Foundation</div>
+            <div class="week-title">Research, setup, and strategy</div>
+            <ul class="week-tasks">
+              <li>Download and use the app for 3–5 days to understand it deeply</li>
+              <li>Define your target persona (use the Personas section in the Founder tab)</li>
+              <li>Choose 2 primary platforms to focus on (don't spread thin)</li>
+              <li>Set up your UTM tracking link so downloads are attributed to you</li>
+              <li>Create your brand guide: tone, visual style, post template</li>
+            </ul>
+            <div class="week-deliverable"><span>Deliverable:</span> 1-page campaign strategy doc + persona + UTM link ready</div>
+          </div>
+        </div>
+        <div class="week-card active-week">
+          <div class="week-dot">W2</div>
+          <div class="week-body">
+            <div class="week-label">Week 2 — Awareness</div>
+            <div class="week-title">Get the app in front of eyes</div>
+            <ul class="week-tasks">
+              <li>Post your first content pieces introducing Listroh (3 posts minimum)</li>
+              <li>Share in 2–3 relevant online communities or groups</li>
+              <li>Reach out to 5 micro-influencers or peer creators with a genuine pitch</li>
+              <li>Create one short-form video demo (screen record + voiceover)</li>
+            </ul>
+            <div class="week-deliverable"><span>Deliverable:</span> First week of content live, outreach sent, video posted</div>
+          </div>
+        </div>
+        <div class="week-card">
+          <div class="week-dot">W3</div>
+          <div class="week-body">
+            <div class="week-label">Week 3 — Engagement</div>
+            <div class="week-title">Build conversation, not just content</div>
+            <ul class="week-tasks">
+              <li>Respond to every comment and DM within 24 hours</li>
+              <li>Post debate-style or question content to drive comments ("Which do you prefer: X or Y?")</li>
+              <li>Re-share any UGC or organic mentions of the app</li>
+              <li>Check your Week 1–2 metrics — what's working? Double down on it</li>
+            </ul>
+            <div class="week-deliverable"><span>Deliverable:</span> Mid-campaign metrics review + pivot plan if needed</div>
+          </div>
+        </div>
+        <div class="week-card">
+          <div class="week-dot">W4</div>
+          <div class="week-body">
+            <div class="week-label">Week 4 — Amplify</div>
+            <div class="week-title">Scale what's working</div>
+            <ul class="week-tasks">
+              <li>Identify your 2 best-performing posts and create follow-up content in the same format</li>
+              <li>Partner with another student or creator for a cross-promotion</li>
+              <li>Post a "behind the scenes" or storytelling post about why you're promoting this app</li>
+              <li>Push your tracking link harder — stories, bios, link-in-bio</li>
+            </ul>
+            <div class="week-deliverable"><span>Deliverable:</span> Cross-promo content live + tracking link prominently placed</div>
+          </div>
+        </div>
+        <div class="week-card">
+          <div class="week-dot">W5</div>
+          <div class="week-body">
+            <div class="week-label">Week 5 — Conversion</div>
+            <div class="week-title">Push for downloads</div>
+            <ul class="week-tasks">
+              <li>Switch to more direct download CTAs in your posts</li>
+              <li>Create a "reasons to download" post (top 3–5 use cases)</li>
+              <li>Share your UTM link in every post description and story</li>
+              <li>Follow up with anyone who showed interest but didn't download</li>
+            </ul>
+            <div class="week-deliverable"><span>Deliverable:</span> 3+ conversion-focused posts live</div>
+          </div>
+        </div>
+        <div class="week-card">
+          <div class="week-dot">W6</div>
+          <div class="week-body">
+            <div class="week-label">Week 6 — Wrap-up</div>
+            <div class="week-title">Document, measure, and present</div>
+            <ul class="week-tasks">
+              <li>Pull all your metrics: reach, impressions, link clicks, downloads</li>
+              <li>Write your campaign summary (what you did, what worked, what didn't)</li>
+              <li>Create your case study slide deck for your portfolio</li>
+              <li>Ask the founder for a testimonial or LinkedIn recommendation</li>
+            </ul>
+            <div class="week-deliverable"><span>Deliverable:</span> Full case study document + portfolio slide deck</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMON MISTAKES -->
+    <div class="content-section" id="s-mistakes">
+      <div class="section-eyebrow purple">Learn from others</div>
+      <h2 class="section-title">Common mistakes students make on real campaigns</h2>
+      <p class="section-desc">Classroom marketing and real-world marketing feel similar but fail in different ways. Avoid these.</p>
+      <div class="mistake-list">
+        <div class="mistake-card"><div class="mistake-icon">⚠️</div><div><div class="mistake-title">Posting without a strategy</div><div class="mistake-fix">Random posts don't build momentum. <strong>Fix: Define your goal per post</strong> — is it awareness, engagement, or conversion? Every post needs a purpose.</div></div></div>
+        <div class="mistake-card"><div class="mistake-icon">⚠️</div><div><div class="mistake-title">Targeting everyone</div><div class="mistake-fix">Trying to reach all potential users dilutes your message. <strong>Fix: Pick one persona and speak only to them</strong> for the first 4 weeks. Niche content outperforms broad content every time.</div></div></div>
+        <div class="mistake-card"><div class="mistake-icon">⚠️</div><div><div class="mistake-title">Chasing likes, not downloads</div><div class="mistake-fix">A post with 500 likes and 0 downloads is a failure. <strong>Fix: Track your UTM link clicks weekly.</strong> Engagement that doesn't convert is just noise.</div></div></div>
+        <div class="mistake-card"><div class="mistake-icon">⚠️</div><div><div class="mistake-title">Not using the app themselves</div><div class="mistake-fix">You can't market something you don't understand. <strong>Fix: Use Listroh daily for at least a week</strong> before creating a single post. Your authenticity will show.</div></div></div>
+        <div class="mistake-card"><div class="mistake-icon">⚠️</div><div><div class="mistake-title">Spreading across too many platforms</div><div class="mistake-fix">Being mediocre on 5 platforms is worse than being excellent on 2. <strong>Fix: Pick 2 platforms where your persona lives</strong> and go deep before expanding.</div></div></div>
+        <div class="mistake-card"><div class="mistake-icon">⚠️</div><div><div class="mistake-title">Stopping when it doesn't work immediately</div><div class="mistake-fix">Most campaigns take 2–3 weeks to get traction. <strong>Fix: Commit to the full 6 weeks</strong> and iterate based on data, not feelings. Consistency is the strategy.</div></div></div>
+      </div>
+    </div>
+
+    <!-- MEASURE RESULTS -->
+    <div class="content-section" id="s-measure">
+      <div class="section-eyebrow purple">Track your impact</div>
+      <h2 class="section-title">What to measure and how</h2>
+      <p class="section-desc">Good marketers measure everything. Great marketers measure the right things. Here's your weekly tracking framework.</p>
+      <div class="cards-grid-3">
+        <div class="card"><div class="card-icon">🔗</div><div class="card-name">UTM Link Clicks</div><div class="card-desc">Your most important metric. Every click is someone who saw your content and wanted to know more. Track weekly via UTM.io or Google Analytics.</div></div>
+        <div class="card"><div class="card-icon">📲</div><div class="card-name">App Downloads</div><div class="card-desc">The ultimate conversion metric. Confirm with the founder weekly how many downloads your UTM link has driven. This is your proof of impact.</div></div>
+        <div class="card"><div class="card-icon">👁️</div><div class="card-name">Reach & Impressions</div><div class="card-desc">How many people saw your content. Good for understanding whether your content is being distributed, but secondary to clicks and downloads.</div></div>
+        <div class="card"><div class="card-icon">💬</div><div class="card-name">Engagement Rate</div><div class="card-desc">Likes + comments + shares divided by reach. Above 3% is healthy on Instagram, above 1% on LinkedIn. Use this to identify which content resonates most.</div></div>
+        <div class="card"><div class="card-icon">📈</div><div class="card-name">Follower Growth</div><div class="card-desc">Track profile follower growth weekly. Steady growth means your content is attracting the right people. Spikes often follow your strongest posts.</div></div>
+        <div class="card"><div class="card-icon">📊</div><div class="card-name">Weekly Review</div><div class="card-desc">Every Friday, fill in your tracking sheet: reach, clicks, downloads, best post of the week. Use this to decide what to repeat or drop next week.</div></div>
+      </div>
+    </div>
+
+    <!-- PORTFOLIO -->
+    <div class="content-section" id="s-portfolio">
+      <div class="section-eyebrow purple">Build your proof</div>
+      <h2 class="section-title">Turn this into a portfolio case study</h2>
+      <p class="section-desc">A case study backed by real numbers is worth more than any assignment you'll ever submit. Here's what to include in yours.</p>
+      <div class="portfolio-grid">
+        <div class="portfolio-card"><div class="portfolio-num">01</div><div class="portfolio-title">The Brief</div><div class="portfolio-desc">What was the product, who was the target audience, and what were you asked to achieve? Set the scene in 2–3 sentences.</div></div>
+        <div class="portfolio-card"><div class="portfolio-num">02</div><div class="portfolio-title">Your Strategy</div><div class="portfolio-desc">What channels did you choose and why? What was your content approach? Show that you made deliberate decisions, not random posts.</div></div>
+        <div class="portfolio-card"><div class="portfolio-num">03</div><div class="portfolio-title">The Execution</div><div class="portfolio-desc">Screenshots of your best posts, videos, and outreach. Show the actual work you created — this is your creative proof.</div></div>
+        <div class="portfolio-card"><div class="portfolio-num">04</div><div class="portfolio-title">The Results</div><div class="portfolio-desc">Real numbers: reach, link clicks, downloads, engagement rate. Even modest numbers are impressive because they're real.</div></div>
+        <div class="portfolio-card"><div class="portfolio-num">05</div><div class="portfolio-title">What You Learned</div><div class="portfolio-desc">What worked, what didn't, and what you'd do differently. This shows maturity and self-awareness — employers love this.</div></div>
+        <div class="portfolio-card"><div class="portfolio-num">06</div><div class="portfolio-title">Testimonial</div><div class="portfolio-desc">Ask the founder for a short LinkedIn recommendation or quote. Third-party validation of your work is incredibly powerful.</div></div>
+      </div>
+    </div>
+
+
+    <!-- STUDENT TOOLS -->
+    <div class="content-section" id="s-tools-student">
+      <div class="section-eyebrow purple">Your free toolkit</div>
+      <h2 class="section-title">Platforms & tools to run your campaign</h2>
+      <p class="section-desc">Everything here is free. As a student you have no budget — but you have time, creativity, and these tools. That's enough.</p>
+
+      <div style="margin-bottom:1.5rem;">
+        <div class="section-eyebrow" style="margin-bottom:0.8rem;">Content Creation</div>
+        <div class="cards-grid-4">
+          <a href="https://canva.com" target="_blank" class="card card-link"><div class="card-icon">🎨</div><div class="card-name">Canva</div><div class="card-desc">Design posts, stories, and banners for free. Use templates to stay consistent without a designer.</div></a>
+          <a href="https://www.capcut.com" target="_blank" class="card card-link"><div class="card-icon">🎬</div><div class="card-name">CapCut</div><div class="card-desc">Edit Reels and Shorts fast. Auto-captions, trending templates, and effects — all free.</div></a>
+          <a href="https://www.loom.com" target="_blank" class="card card-link"><div class="card-icon">📹</div><div class="card-name">Loom</div><div class="card-desc">Record a quick app demo or walkthrough video in minutes. No editing needed — just hit record.</div></a>
+          <a href="https://www.figma.com" target="_blank" class="card card-link"><div class="card-icon">🖼️</div><div class="card-name">Figma</div><div class="card-desc">Create polished campaign visuals and mockups. Free for students and great for your portfolio.</div></a>
+        </div>
+      </div>
+
+      <div style="margin-bottom:1.5rem;">
+        <div class="section-eyebrow" style="margin-bottom:0.8rem;">Social Platforms</div>
+        <div class="cards-grid-4">
+          <a href="https://www.instagram.com" target="_blank" class="card card-link"><div class="card-icon">📸</div><div class="card-name">Instagram</div><div class="card-desc">Best for visual content and Reels. Strong organic reach for demo videos and product stories targeting 18–35.</div></a>
+          <a href="https://www.linkedin.com" target="_blank" class="card card-link"><div class="card-icon">💼</div><div class="card-name">LinkedIn</div><div class="card-desc">Post your campaign journey and build-in-public content. Great for reaching professionals and getting noticed by employers too.</div></a>
+          <a href="https://www.reddit.com" target="_blank" class="card card-link"><div class="card-icon">👾</div><div class="card-name">Reddit</div><div class="card-desc">Find niche communities where your target users are already active. Authentic posts drive high-intent downloads.</div></a>
+          <a href="https://www.youtube.com" target="_blank" class="card card-link"><div class="card-icon">▶️</div><div class="card-name">YouTube Shorts</div><div class="card-desc">60-second app walkthroughs get search traffic for months. Title around what users search e.g. "best list app free".</div></a>
+          <a href="https://twitter.com" target="_blank" class="card card-link"><div class="card-icon">🐦</div><div class="card-name">Twitter / X</div><div class="card-desc">Build-in-public threads and quick updates. Good for reaching the tech and indie founder community.</div></a>
+          <a href="https://www.tiktok.com" target="_blank" class="card card-link"><div class="card-icon">🎵</div><div class="card-name">TikTok</div><div class="card-desc">Highest organic reach for new creators. Best for short, punchy app demos targeting a younger audience.</div></a>
+          <a href="https://quora.com" target="_blank" class="card card-link"><div class="card-icon">❓</div><div class="card-name">Quora</div><div class="card-desc">Answer questions your target users are already asking. Drop your app link naturally at the end of a helpful answer.</div></a>
+          <a href="https://www.producthunt.com" target="_blank" class="card card-link"><div class="card-icon">🚀</div><div class="card-name">Product Hunt</div><div class="card-desc">Engage with the Listroh listing — upvote, comment, share it. Every interaction boosts the app's visibility.</div></a>
+        </div>
+      </div>
+
+      <div style="margin-bottom:1.5rem;">
+        <div class="section-eyebrow" style="margin-bottom:0.8rem;">Planning & Scheduling</div>
+        <div class="cards-grid-4">
+          <a href="https://buffer.com" target="_blank" class="card card-link"><div class="card-icon">📅</div><div class="card-name">Buffer</div><div class="card-desc">Schedule posts across 3 platforms in advance. Plan your week's content in one sitting every Sunday.</div></a>
+          <a href="https://www.notion.so" target="_blank" class="card card-link"><div class="card-icon">📝</div><div class="card-name">Notion</div><div class="card-desc">Build your content calendar, track your outreach, and write your case study — all in one free workspace.</div></a>
+          <a href="https://trello.com" target="_blank" class="card card-link"><div class="card-icon">📌</div><div class="card-name">Trello</div><div class="card-desc">Organise your 6-week campaign tasks in a Kanban board. Simple, visual, and free.</div></a>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-eyebrow" style="margin-bottom:0.8rem;">Tracking & Analytics</div>
+        <div class="cards-grid-4">
+          <a href="https://utm.io" target="_blank" class="card card-link"><div class="card-icon">🔗</div><div class="card-name">UTM.io</div><div class="card-desc">Generate your unique tracking link. Every download you drive should go through this — it's your proof of impact.</div></a>
+          <a href="https://analytics.google.com" target="_blank" class="card card-link"><div class="card-icon">📊</div><div class="card-name">Google Analytics</div><div class="card-desc">Track website traffic from your campaigns. See which platforms are actually sending visitors to the app's page.</div></a>
+          <a href="https://answerthepublic.com" target="_blank" class="card card-link"><div class="card-icon">🔍</div><div class="card-name">AnswerThePublic</div><div class="card-desc">Find what your target audience is Googling. Use these to write content that gets found organically.</div></a>
+          <a href="https://trends.google.com" target="_blank" class="card card-link"><div class="card-icon">📈</div><div class="card-name">Google Trends</div><div class="card-desc">Time your content to trending searches in your niche. Publishing at the right moment multiplies your reach.</div></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PITCH YOUR WORK -->
+    <div class="content-section" id="s-pitch">
+      <div class="section-eyebrow purple">Own your results</div>
+      <h2 class="section-title">How to present your campaign to future employers</h2>
+      <p class="section-desc">Most students undersell their work. Here's a framework for talking about this campaign confidently in interviews and on your CV.</p>
+      <div class="pitch-box">
+        <div style="font-family:'Space Grotesk',sans-serif; font-weight:600; margin-bottom:0.5rem;">Your interview talking point</div>
+        <div style="font-size:0.82rem; color:var(--muted); margin-bottom:1rem;">Use this structure whenever someone asks about your experience. Fill in the highlighted parts with your actual numbers.</div>
+        <div class="pitch-template">"I independently planned and executed a 6-week marketing campaign for <span class="fill">[Listroh]</span>, a live app on the Play Store. I was responsible for the full strategy — I chose <span class="fill">[your platforms]</span> as my primary channels based on where the target audience was most active.
+
+Over 6 weeks I grew the brand's reach to <span class="fill">[X impressions]</span>, drove <span class="fill">[X clicks]</span> to the app's download page, and contributed to <span class="fill">[X downloads]</span> through my tracked campaign link.
+
+The biggest thing I learned was <span class="fill">[your key lesson]</span> — which I'd apply differently next time by <span class="fill">[what you'd do]</span>."</div>
+        <div style="margin-top:1rem; font-size:0.8rem; color:var(--muted);">💡 On your CV, write it as: <em>"Planned and executed a 6-week organic marketing campaign for a live mobile app, driving [X] downloads and [X] impressions across [platforms]."</em></div>
+      </div>
+    </div>
+
+  </div><!-- end page-student -->
+
+</main>
+</div>
+
+<footer>
+  <span>Built for founders and students everywhere. Every tool listed here is free. · v1.2</span>
+  <a href="#">Share this guide</a>
+</footer>
+
+<script>
+  // TAB SWITCHING
+  let currentTab = 'founder';
+  function switchTab(tab, btn) {
+    currentTab = tab;
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + tab).classList.add('active');
+    if (btn) btn.classList.add('active');
+    // toggle sidebar sections
+    document.querySelector('.sidebar-founder').style.display = tab === 'founder' ? 'block' : 'none';
+    document.getElementById('sidebar-student').style.display = tab === 'student' ? 'block' : 'none';
+    // reset active sidebar link and activate first for this tab
+    document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+    const first = document.querySelector('.sidebar-link[data-page="' + tab + '"]');
+    if (first) first.classList.add('active');
+    // scroll to top of main
+    document.querySelector('.main').scrollTo(0, 0);
+    window.scrollTo(0, 0);
+  }
+
+  // SIDEBAR ACTIVE LINK
+  function setActive(el) {
+    document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+    el.classList.add('active');
+    setTimeout(() => { document.getElementById('sidebar').classList.remove('open'); }, 300);
+  }
+
+  // MOBILE SIDEBAR
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+
+  // STEPS
+  function toggleStep(el) {
+    el.classList.toggle('done');
+    const num = el.querySelector('.step-num');
+    num.textContent = el.classList.contains('done') ? '✓' : el.dataset.step;
+    updateNavProgress();
+  }
+
+  // CHECKLIST
+  const STORAGE_KEY = 'zbm_v11';
+  function loadChecklist() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      document.querySelectorAll('.check-item').forEach(item => {
+        if (saved[item.dataset.id]) item.classList.add('checked');
+      });
+    } catch(e) {}
+    updateTracker();
+  }
+  function saveChecklist() {
+    const state = {};
+    document.querySelectorAll('.check-item').forEach(item => { state[item.dataset.id] = item.classList.contains('checked'); });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+  }
+  function toggleCheck(el) { el.classList.toggle('checked'); saveChecklist(); updateTracker(); }
+  function updateTracker() {
+    const items = document.querySelectorAll('.check-item');
+    const done = document.querySelectorAll('.check-item.checked').length;
+    const pct = Math.round((done / items.length) * 100);
+    document.getElementById('tracker-score').textContent = pct + '%';
+    document.getElementById('tracker-bar').style.width = pct + '%';
+    updateNavProgress();
+  }
+  function updateNavProgress() {
+    const steps = document.querySelectorAll('.step.done').length;
+    const checks = document.querySelectorAll('.check-item.checked').length;
+    const total = document.querySelectorAll('.step').length + document.querySelectorAll('.check-item').length;
+    const pct = Math.round(((steps + checks) / total) * 100);
+    document.getElementById('nav-progress').textContent = pct + '% done';
+  }
+
+  // COPY BRIEF
+  function copyBrief() {
+    const brief = `MARKETER BRIEF — LISTROH\n========================\nApp: Listroh\nOne-liner: The simplest way to create, manage and share lists.\nTarget Audience: Students, professionals and hobbyists aged 18–35.\nPrimary Goal: Drive app downloads via tracked UTM link\nDownload Target: 200+ downloads in 6 weeks\nTimeline: 6 weeks from start date\nTracking: Unique UTM link — all downloads tracked to your campaign\nCompensation: Performance-based revenue share. Paid monthly.\nCreative Freedom: Full. You own the strategy, channels, and format.\nResources: App assets on LinkedIn & Product Hunt. Product access on request.\nSuccess Metrics: Tracked downloads · Engagement rate · Reach · Case study documented`;
+    navigator.clipboard.writeText(brief).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = '✅ Copied!';
+      setTimeout(() => btn.textContent = '📋 Copy brief to clipboard', 2000);
+    });
+  }
+
+  // SCROLL SPY for sidebar
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        document.querySelectorAll('.sidebar-link[data-page="' + currentTab + '"]').forEach(l => {
+          if (l.getAttribute('href') === '#' + id) {
+            document.querySelectorAll('.sidebar-link').forEach(x => x.classList.remove('active'));
+            l.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.25, rootMargin: '-10% 0px -60% 0px' });
+  document.querySelectorAll('[id]').forEach(el => observer.observe(el));
+
+  loadChecklist();
+</script>
+</body>
+</html>
